@@ -1,0 +1,564 @@
+# AI Financial Insights Platform — Architecture
+
+This document provides a detailed, system-level architecture for the AI Financial Insights Platform: onboarding financial systems, schema validation, analytics, LLM chatbot, presentation generation — with SOC2-level security and a raw-data–minimized design. Raw transactional data is processed ephemerally (in-memory) with no retention; the semantic layer persists data in **three separate encrypted databases**: (1) **Metadata DB** for platform configs, settings, KPI formulas, and schema definitions, (2) **Unified Data DB** for ALL transformed financial data in the standardized Unified Financial Schema (UFS), and (3) **Aggregates DB** for pre-computed materializations to accelerate query performance. All three databases can be deployed in the customer's environment for data residency and control.
+
+---
+
+## 1. High-Level Layered Architecture
+
+The platform is organized into **seven logical layers**, each with distinct responsibilities:
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                    SECURITY & GOVERNANCE LAYER                                     │
+│  ┌──────────────────────┐  ┌─────────────────────┐  ┌──────────────────┐  ┌──────────────────┐ │
+│  │ Identity & Access    │  │ Secrets Management  │  │ Audit & Compliance│ │ Data Loss        │ │
+│  │ (SSO/SAML/RBAC/MFA) │  │ (KMS, Vault, HSM)   │  │ (Logs, Forensics) │ │ Prevention (DLP) │ │
+│  └──────────────────────┘  └─────────────────────┘  └──────────────────┘  └──────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                              ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                       INGESTION LAYER                                              │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │                              Multi-Protocol Gateway                                         │ │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐     │ │
+│  │  │   SFTP   │  │   REST   │  │ Database │  │  Kafka   │  │  GraphQL │  │  Files   │     │ │
+│  │  │ Connector│  │   API    │  │ Adapters │  │  Stream  │  │   API    │  │ (S3/Blob)│     │ │
+│  │  └──────────┘  └──────────┘  └──────────┘  └──────────┘  └──────────┘  └──────────┘     │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+│                                                ▼                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │                      Source System Registry & Health Monitor                                │ │
+│  │          (SAP, Oracle, Salesforce, Dynamics, Custom APIs, Files, etc.)                     │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                              ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                    PROCESSING LAYER                                                │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │                         Data Quality & Validation Engine                                    │ │
+│  │          ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │ │
+│  │          │ Schema Val.  │  │ Data Profiling│ │ Anomaly Det. │  │ Data Masking │          │ │
+│  │          └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘          │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+│                                                ▼                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │                    Transformation & Mapping Engine (Ephemeral)                              │ │
+│  │          ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │ │
+│  │          │ ETL Pipeline │  │ Field Mapping│  │ Enrichment   │  │ Aggregation  │          │ │
+│  │          └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘          │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+│                                                ▼                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │                       In-Memory Processing Engine (Zero-Persistence)                        │ │
+│  │                          ┌─────────────────────────────────┐                                │ │
+│  │                          │  Real-Time Data Cache (TTL)     │                                │ │
+│  │                          │  Auto-Purge on Completion       │                                │ │
+│  │                          └─────────────────────────────────┘                                │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                              ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                    INTELLIGENCE LAYER                                              │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │                           Semantic & Knowledge Layer                                        │ │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │ │
+│  │  │  KPI Definitions │  │ Business Glossary│  │ Metric Catalog   │  │ Dimension Models │  │ │
+│  │  └──────────────────┘  └──────────────────┘  └──────────────────┘  └──────────────────┘  │ │
+│  │  ┌──────────────────────────────────────────────────────────────────────────────────────┐ │ │
+│  │  │  Metadata DB (configs, settings, KPI formulas, schema definitions)                   │ │ │
+│  │  └──────────────────────────────────────────────────────────────────────────────────────┘ │ │
+│  │  ┌──────────────────────────────────────────────────────────────────────────────────────┐ │ │
+│  │  │  Unified Data DB (ALL transformed data in UFS) │ Aggregates DB (Materialized views)  │ │ │
+│  │  └──────────────────────────────────────────────────────────────────────────────────────┘ │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+│                                                ▼                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │                            AI/LLM Orchestration Engine                                      │ │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │ │
+│  │  │ NL Query Parser  │  │ Context Builder  │  │ Prompt Templates │  │ Response Validator│ │ │
+│  │  └──────────────────┘  └──────────────────┘  └──────────────────┘  └──────────────────┘  │ │
+│  │  ┌─────────────────────────────────────────────────────────────────────────────────────┐  │ │
+│  │  │                        LLM Gateway (Multi-Model Support)                             │  │ │
+│  │  │                    GPT-4 | Claude | Llama | Gemini | Custom                          │  │ │
+│  │  └─────────────────────────────────────────────────────────────────────────────────────┘  │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+│                                                ▼                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │                         Analytics & Computation Engine                                      │ │
+│  │          ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │ │
+│  │          │  SQL Query   │  │  Statistical │  │  Predictive  │  │  Trend       │          │ │
+│  │          │  Generator   │  │  Analysis    │  │  Models      │  │  Analysis    │          │ │
+│  │          └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘          │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                              ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                   PRESENTATION LAYER                                               │
+│  ┌─────────────────────┐  ┌─────────────────────┐  ┌─────────────────────┐  ┌────────────────┐ │
+│  │ Interactive         │  │ Report Generator    │  │ Narrative Builder   │  │ Export Engine  │ │
+│  │ Dashboards          │  │ (PPTX, PDF, Excel)  │  │ (Auto Insights)     │  │ (API, Webhook) │ │
+│  │ (React/Vue/BI)      │  │                     │  │                     │  │                │ │
+│  └─────────────────────┘  └─────────────────────┘  └─────────────────────┘  └────────────────┘ │
+│                                                ▼                                                   │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │                        Multi-Channel Distribution Layer                                     │ │
+│  │          Web Portal  │  Mobile App  │  Email  │  Slack/Teams  │  Embedded iFrames          │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                              ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                              ADMINISTRATION & OBSERVABILITY LAYER                                  │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────────────┐ │
+│  │ Admin Portal     │  │ User Management  │  │ Workflow Designer│  │ Alerting & Notifications │ │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘  └──────────────────────────┘ │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────────────┐ │
+│  │ Performance      │  │ Cost Monitoring  │  │ SLA Dashboard    │  │ Incident Management      │ │
+│  │ Monitoring (APM) │  │ & Optimization   │  │                  │  │                          │ │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘  └──────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                   INFRASTRUCTURE LAYER                                             │
+│  ┌────────────────────────────────────────────────────────────────────────────────────────────┐ │
+│  │         Container Orchestration (Kubernetes) | Serverless | Cloud-Native Services          │ │
+│  │         Auto-Scaling | Load Balancing | Service Mesh | Circuit Breakers                    │ │
+│  └────────────────────────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 2. Layer-by-Layer Component Details
+
+### Layer 1: Security & Governance Layer
+
+**Purpose:** Cross-cutting security, compliance, and governance controls applied to all layers.
+
+**Components:**
+
+* **Identity & Access Management**
+  * SSO/SAML integration (Okta, Azure AD, Google Workspace)
+  * Multi-factor authentication (MFA) enforcement
+  * Role-based access control (RBAC) with fine-grained permissions at semantic query level
+  * Entitlements engine for data-level access (entity, region, KPI scoping)
+
+* **Secrets Management**
+  * Cloud KMS (AWS KMS, Azure Key Vault, GCP KMS) for encryption keys
+  * HashiCorp Vault or managed secret stores for connector credentials
+  * HSM integration for high-security tenants
+  * Automatic key rotation and versioning
+
+* **Audit & Compliance**
+  * Comprehensive audit logs (access events, queries, data exports) without raw PII/financial rows
+  * Forensic query replay and lineage tracking
+  * SOC2 Type II controls, GDPR/CCPA compliance tooling
+  * Data retention policies and automated purge workflows
+
+* **Data Loss Prevention (DLP)**
+  * Output scanning for PII/sensitive financial data leakage
+  * Export controls and watermarking
+  * Anomaly detection for unusual data access patterns
+  * Automated alerts and blocking for policy violations
+
+---
+
+### Layer 2: Ingestion Layer
+
+**Purpose:** Secure, scalable ingestion of financial data from diverse source systems.
+
+**Components:**
+
+* **Multi-Protocol Gateway**
+  * **SFTP Connector:** Batch file ingestion (CSV, Excel, Parquet, JSON)
+  * **REST API:** Synchronous data push from custom apps
+  * **Database Adapters:** Direct connectors for SAP HANA, Oracle Financials, SQL Server, PostgreSQL
+  * **Kafka Stream:** Real-time event ingestion for high-frequency updates
+  * **GraphQL API:** Flexible query-based ingestion for modern apps
+  * **Cloud Storage (S3/Blob):** Bulk file uploads with automatic discovery
+
+* **Source System Registry & Health Monitor**
+  * Catalog of connected systems (SAP, Oracle, Salesforce, Dynamics, NetSuite, QuickBooks, custom APIs)
+  * Connection health monitoring (uptime, latency, error rates)
+  * Credential lifecycle management and rotation alerts
+  * Schema version tracking and drift detection
+
+**Key Features:**
+* TLS 1.3 encryption for all connections
+* OAuth 2.0, client certificates, and API key authentication
+* Rate limiting and throttling per source
+* Input validation, file size limits, and malware scanning
+* Immediate placement into ephemeral processing queue (no long-term persistence of raw data)
+
+---
+
+### Layer 3: Processing Layer
+
+**Purpose:** Ephemeral transformation, validation, and aggregation of raw financial data with zero persistence.
+
+**Components:**
+
+* **Data Quality & Validation Engine**
+  * **Schema Validation:** Auto-detect fields, validate required attributes (Account Code, Date, Debit/Credit, Currency)
+  * **Data Profiling:** Completeness, uniqueness, distribution analysis; generate data quality scorecards
+  * **Anomaly Detection:** Identify outliers, duplicates, invalid dates, inconsistent currency codes
+  * **Data Masking:** PII/sensitive field redaction during processing
+
+* **Transformation & Mapping Engine (Ephemeral)**
+  * **ETL Pipeline:** Normalize chart of accounts to Unified Financial Schema (UFS)
+  * **Field Mapping:** AI-assisted mapping suggestions + manual confirmation UI
+  * **Enrichment:** Currency conversions (using uploaded exchange rates), entity hierarchy resolution
+  * **Aggregation:** Aggregate GL into P&L, balance sheet, cash flow for KPI calculation
+
+* **In-Memory Processing Engine (Zero-Persistence)**
+  * Real-time data cache with TTL (time-to-live)
+  * Auto-purge on session completion or timeout
+  * Strict garbage collection policies
+  * No disk writes for raw transactional rows
+
+**Key Features:**
+* All raw data processing happens in-memory
+* Produces Schema Compliance Reports (mapping status, missing fields, datatype issues)
+* Updates Metadata DB with validated mappings and schema definitions
+* Writes ALL transformed data to Unified Data DB in standardized UFS format
+* Writes pre-computed materializations to Aggregates DB for performance
+* Ephemeral volumes (if needed) are immediately purged post-processing
+
+---
+
+### Layer 4: Intelligence Layer
+
+**Purpose:** Semantic modeling, AI orchestration, and advanced analytics powered by LLMs and computation engines.
+
+**Components:**
+
+* **Semantic & Knowledge Layer**
+  * **KPI Definitions:** Formulas, business logic, calculation rules
+  * **Business Glossary:** Standardized financial terms and definitions
+  * **Metric Catalog:** Searchable repository of all available KPIs and dimensions
+  * **Dimension Models:** Entity hierarchies, time dimensions, cost centers, product lines
+  
+  * **Metadata DB (Configs & Settings):**
+    * Encrypted relational store (PostgreSQL, MySQL, Aurora, Cloud SQL)
+    * Stores: Platform configurations, tenant settings, user preferences, connector credentials (encrypted), KPI formulas, schema definitions, field mappings, business glossary, dimension models
+    * Strict IAM boundaries (separate roles for read/write)
+    * Versioning and audit trail for all config changes
+    * Multi-tenant isolation (schema-per-tenant or database-per-tenant)
+  
+  * **Unified Data DB (Complete Financial Data in UFS):**
+    * Encrypted relational or columnar store (PostgreSQL, MySQL, Snowflake, BigQuery, Redshift)
+    * Stores: ALL transformed financial data in the standardized Unified Financial Schema (UFS) — GL transactions, P&L, balance sheet, cash flow, budgets, actuals
+    * Normalized and enriched data ready for query and analysis
+    * Tenant-scoped with row-level security
+    * Retention policies (e.g., 13 months rolling + prior year for comparison)
+    * Incremental refresh (delta updates only) to minimize processing overhead
+    * Can be deployed in customer's VPC/VNet for data residency
+  
+  * **Aggregates DB (Performance Acceleration):**
+    * Encrypted columnar/OLAP store (BigQuery, Redshift, ClickHouse, Druid, Snowflake)
+    * Stores: Pre-computed materializations (by period/entity/product/region) for sub-second query performance
+    * Adaptive materialized views driven by usage patterns
+    * Incremental refresh synchronized with Unified Data DB
+    * TTL/freshness policies (e.g., refresh daily, retain 13 months)
+    * Can be deployed in customer's VPC/VNet alongside Unified Data DB
+
+* **AI/LLM Orchestration Engine**
+  * **NL Query Parser:** Natural language understanding and intent classification
+  * **Context Builder:** Constructs semantic context from user history, tenant metadata, and KPI catalog
+  * **Prompt Templates:** Pre-built, tested prompts for financial Q&A, insight generation, narrative creation
+  * **Response Validator:** Output safeguards (PII/financial leakage checks, hallucination detection)
+  * **LLM Gateway (Multi-Model Support):** Pluggable model router supporting GPT-4, Claude, Llama, Gemini, custom models
+  * **Model Strategy:** Cost/latency/quality-aware routing, BYO LLM endpoints (Azure OpenAI, Vertex AI), graceful fallback
+  * **Metering:** Per-tenant token accounting, budget limits, cost attribution tied to dashboards, chat, and presentations
+
+* **Analytics & Computation Engine**
+  * **SQL Query Generator:** Translates semantic queries to SQL against Unified Data DB or Aggregates DB (depending on query complexity and freshness requirements)
+  * **Query Optimizer:** Routes simple/common queries to Aggregates DB for speed; complex/ad-hoc queries to Unified Data DB for flexibility
+  * **Statistical Analysis:** Variance analysis, correlation, distribution metrics
+  * **Predictive Models:** Forecasting, trend projection, anomaly prediction
+  * **Trend Analysis:** Period-over-period comparisons, seasonality detection
+
+**Key Features:**
+* Semantic layer maps user-friendly KPI names to executable formulas
+* Supports versioning, lineage, and tenant-specific overrides
+* RBAC checks before any semantic query execution
+* Prompt-injection and data exfiltration guards
+* Adaptive materialized views driven by usage patterns
+
+---
+
+### Layer 5: Presentation Layer
+
+**Purpose:** Deliver insights through interactive dashboards, automated reports, and multi-channel distribution.
+
+**Components:**
+
+* **Interactive Dashboards**
+  * Modern web frameworks (React, Vue, or embedded BI tools)
+  * Pre-built KPI dashboards (P&L, Balance Sheet, Cash Flow, Budget vs Actual)
+  * Drag-and-drop ad-hoc analysis with drill-down and slice-and-dice
+  * Real-time filtering and dynamic visualizations
+
+* **Report Generator**
+  * Automated PowerPoint/PDF/Excel generation
+  * Templates for Board Review, Executive Summary, Variance Analysis
+  * Corporate branding and tone customization
+  * Chat-driven slide creation ("Add Q3 revenue slide by region")
+
+* **Narrative Builder (Auto Insights)**
+  * LLM-powered executive summaries and trend explanations
+  * Contextual narratives: "Revenue increased 12% driven by EMEA sales"
+  * Tone control (Executive, Analyst, Simplified)
+
+* **Export Engine**
+  * API and webhook-based data export (aggregated data only)
+  * CSV, JSON, Parquet export with granular permissions
+  * Watermarking and DLP controls on exports
+
+* **Multi-Channel Distribution Layer**
+  * **Web Portal:** Primary user interface
+  * **Mobile App:** iOS/Android native or PWA
+  * **Email:** Scheduled report delivery
+  * **Slack/Teams:** Bot-driven insights and alerts
+  * **Embedded iFrames:** White-label embedding in customer portals
+
+**Key Features:**
+* All visualizations powered by aggregates (no raw row exposure)
+* Output generation happens in-memory and streams to user
+* Optional server-side storage with explicit customer consent
+* Responsive design and accessibility compliance
+
+---
+
+### Layer 6: Administration & Observability Layer
+
+**Purpose:** Platform administration, user management, monitoring, and operational excellence.
+
+**Components:**
+
+* **Admin Portal**
+  * Tenant provisioning and configuration
+  * Connector management (add/edit/remove sources)
+  * Mapping approvals and schema version control
+  * Compliance controls (DPA links, audit log viewer)
+
+* **User Management**
+  * Fine-grained role and permission assignment (Admin, Analyst, Viewer)
+  * User lifecycle management (onboarding, offboarding)
+  * Access scope configuration (entity, region, KPI-level)
+
+* **Workflow Designer**
+  * Visual workflow builder for data refresh schedules
+  * Approval workflows for mapping changes and KPI definitions
+  * Automated notification triggers
+
+* **Alerting & Notifications**
+  * Smart alerts for KPI threshold breaches ("Operating margin < 10%")
+  * Budget exhaustion warnings (LLM credits)
+  * System health and connector failure notifications
+  * Configurable delivery (email, Slack, Teams, SMS)
+
+* **Performance Monitoring (APM)**
+  * Request tracing and latency analysis
+  * Cache hit ratios, aggregate refresh latency
+  * LLM token usage and response times
+  * Service dependency mapping
+
+* **Cost Monitoring & Optimization**
+  * Per-tenant cost attribution (compute, storage, LLM usage)
+  * Budget tracking and forecasting
+  * Optimization recommendations (cache tuning, model selection)
+
+* **SLA Dashboard**
+  * Uptime and availability metrics
+  * Performance SLA tracking (query response time, dashboard load time)
+  * Incident history and resolution times
+
+* **Incident Management**
+  * Automated incident detection and ticketing
+  * Runbook automation for common issues
+  * Post-mortem templates and root cause analysis
+
+**Key Features:**
+* Centralized telemetry (CloudWatch, Azure Monitor, Datadog, New Relic)
+* Audit logs without raw PII/financial rows; semantic query fingerprints
+* Anomized metrics for platform-wide analytics
+* Restricted access to observability data
+
+---
+
+### Layer 7: Infrastructure Layer
+
+**Purpose:** Cloud-native, scalable, resilient infrastructure foundation.
+
+**Components:**
+
+* **Container Orchestration (Kubernetes)**
+  * EKS (AWS), AKS (Azure), GKE (GCP)
+  * Namespace-per-tenant for isolation
+  * Pod security policies and network policies
+
+* **Serverless**
+  * AWS Lambda, Azure Functions, Cloud Functions for event-driven workloads
+  * Serverless data processing for ephemeral transformations
+
+* **Cloud-Native Services**
+  * Managed databases (RDS, Cloud SQL, DynamoDB, Cosmos DB)
+  * Object storage (S3, Azure Blob, GCS)
+  * Message queues (SQS, Azure Service Bus, Pub/Sub) with short retention
+  * API Gateway + WAF for ingress
+
+* **Auto-Scaling**
+  * Horizontal pod autoscaling (HPA) based on CPU/memory/custom metrics
+  * Cluster autoscaling for dynamic capacity
+  * Serverless auto-scaling for burst workloads
+
+* **Load Balancing**
+  * Application Load Balancers (ALB, Azure Load Balancer, Cloud Load Balancing)
+  * Intelligent traffic routing and health checks
+
+* **Service Mesh**
+  * Istio or Linkerd for service-to-service communication
+  * Mutual TLS (mTLS) between services
+  * Traffic management, retries, timeouts
+
+* **Circuit Breakers**
+  * Resilience patterns (Hystrix, Resilience4j)
+  * Graceful degradation when dependencies fail
+  * Fallback to cached data when LLM or Aggregates DB is unavailable
+
+**Key Features:**
+* Multi-region deployment for high availability
+* Disaster recovery with RPO/RTO targets
+* Infrastructure as Code (Terraform, CloudFormation, ARM templates)
+* Immutable infrastructure and blue-green deployments
+
+---
+
+## 3. Data Flows
+
+### 3.1 Onboarding / Data Ingest Flow
+
+1. **Ingestion:** Customer uploads COA & GL file via SFTP, REST API, or cloud storage; Multi-Protocol Gateway authenticates and places payload into ephemeral queue.
+2. **Validation:** Data Quality & Validation Engine auto-detects schema, profiles data, detects anomalies, and produces Schema Compliance Report.
+3. **Mapping:** Customer reviews mapping suggestions in UI and confirms; Transformation & Mapping Engine applies field mappings.
+4. **Processing:** In-Memory Processing Engine transforms data into UFS; **Metadata DB** is updated with validated mappings and schema definitions.
+5. **Storage:** ALL transformed data is written to **Unified Data DB** in standardized UFS format (GL transactions, P&L, balance sheet, cash flow, budgets, actuals).
+6. **Aggregation:** **Aggregates DB** is warmed with pre-aggregations (by period/entity/product/region) for performance.
+7. **Preview:** Dashboard preview is built from Aggregates DB and ephemeral cache; customer confirms.
+8. **Scheduling:** Mapping is frozen; pipelines scheduled for regular refresh (daily, weekly, or event-driven).
+
+### 3.2 LLM Query / Insight Flow
+
+1. **Query:** User asks a question in the chat (e.g., "Show Q3 revenue by region and explain drivers").
+2. **Parsing:** NL Query Parser classifies intent; Context Builder retrieves relevant KPI definitions from **Metadata DB**.
+3. **Execution:** Analytics & Computation Engine fetches data from **Aggregates DB** (for common queries) or **Unified Data DB** (for complex/ad-hoc queries), or triggers transformation jobs.
+4. **Prompt Construction:** Sanitized summary (aggregated numbers + metadata) is fed into Prompt Templates; LLM Gateway routes to appropriate model.
+5. **Response:** LLM returns narrative and suggested visualizations; Response Validator checks for leakage/hallucinations.
+6. **Presentation:** If user requests slides, Report Generator composes a deck and streams it to the user via Multi-Channel Distribution Layer.
+
+### 3.3 Dashboard Interaction Flow
+
+1. **Load:** User opens dashboard; Interactive Dashboards query **Aggregates DB** for pre-aggregated KPIs (sub-second response).
+2. **Filter:** User applies filters (date range, entity, product line); Query Optimizer routes to Aggregates DB (if pre-aggregated) or Unified Data DB (if custom filter).
+3. **Drill-Down:** User drills into a metric; Analytics Engine generates SQL query against **Unified Data DB** for detailed transaction-level data; results rendered in real-time.
+4. **Export:** User exports to CSV/PDF; Export Engine applies DLP checks and watermarking; file streamed to user.
+
+---
+
+## 4. Security & Compliance Design Choices
+
+* **Zero persistent storage of raw customer data:** Raw transactional rows are processed in-memory with strict garbage collection; no disk writes of untransformed source data.
+* **Three-database persistence model (separated for security and performance):**
+  * **Metadata DB:** Platform configs, settings, KPI formulas, schema definitions, field mappings — encrypted with separate IAM/KMS
+  * **Unified Data DB:** ALL transformed financial data in standardized UFS format — encrypted with separate IAM/KMS; can be deployed in customer's VPC/VNet
+  * **Aggregates DB:** Pre-computed materializations for performance — encrypted with separate IAM/KMS; can be deployed in customer's VPC/VNet
+* **Data minimization in logs:** Audit logs store hashes, metadata, and aggregated counters; no raw PII or financial rows; semantic query fingerprints for lineage.
+* **Network security:** TLS 1.3 for all connections; mTLS between services; client certs or OAuth for connectors; IP allow-lists for sensitive tenants.
+* **Access controls:** RBAC with least privilege enforcement at semantic query level; entitlements engine for data-level scoping; row-level security in Unified Data DB.
+* **DLP & output safeguards:** Scanning for PII/sensitive data leakage; export controls and watermarking; anomaly detection for unusual access.
+* **Certifications:** SOC2 Type II controls (logging, monitoring, change control); GDPR/CCPA compliance tooling.
+
+---
+
+## 5. Deployment Topology
+
+* **Cloud Provider:** AWS, Azure, or GCP (containerized microservices).
+* **Compute:** Kubernetes (EKS/AKS/GKE) with namespaces per tenant for isolation; serverless functions for event-driven workloads.
+* **Ingress:** API Gateway + WAF for DDoS protection and rate limiting.
+* **Queueing:** Managed message queues (SQS, Azure Service Bus, Pub/Sub) with short retention (hours, not days).
+* **Ephemeral Storage:** Memory-first processing; ephemeral volumes (if needed) with immediate purge post-processing.
+* **Persistent Stores — Metadata DB:** Encrypted relational store (PostgreSQL, MySQL, Aurora, Cloud SQL) for platform configs, settings, KPI formulas, schema definitions; strict IAM boundaries.
+* **Persistent Stores — Unified Data DB:** Encrypted relational or columnar store (PostgreSQL, MySQL, Snowflake, BigQuery, Redshift) for ALL transformed financial data in UFS; row-level security and tenant isolation.
+* **Persistent Stores — Aggregates DB:** Encrypted columnar/OLAP store (BigQuery, Redshift, ClickHouse, Druid, Snowflake) for pre-computed materializations; tuned for scans and aggregations.
+* **Secrets:** Cloud KMS or HSM for encryption keys; HashiCorp Vault or managed secret stores for connector credentials.
+* **Logging & Observability:** Centralized telemetry (CloudWatch, Azure Monitor, Datadog, New Relic) with restricted access.
+* **Service Mesh:** Istio or Linkerd for mTLS and traffic management.
+* **Load Balancing:** Application Load Balancers with health checks and intelligent routing.
+
+### 5.1 Deployment & Hosting Options
+
+* **SaaS (Default):** Managed by us; encrypted Metadata DB, Unified Data DB, and Aggregates DB in our cloud; no raw source data persistence; multi-tenant with namespace isolation.
+* **Dedicated SaaS:** Single-tenant deployment with isolated data plane; optional private networking (VPC peering, PrivateLink); dedicated instances of all three databases.
+* **Customer-Hosted Data Layer:** Deploy **all three databases** (Metadata DB, Unified Data DB, Aggregates DB) in your VPC/VNet for complete data residency and control; we operate the application plane (Ingestion, Processing, Intelligence, Presentation layers); supports AWS/Azure/GCP.
+* **Hybrid:** Metadata DB managed by us; Unified Data DB and Aggregates DB in your VPC/VNet (for maximum data control while simplifying platform management).
+* **BYO LLM:** Use your private LLM endpoint (Azure OpenAI, Vertex AI, self-hosted); our orchestration handles safety, grounding, prompt templates, and caching; model costs billed directly by your provider.
+
+---
+
+## 6. Operational Considerations & Checks
+
+* **Data retention lifecycle:** Strict policies and automated jobs to purge ephemeral artifacts; TTL on in-memory caches; retention policies on Unified Data DB and Aggregates DB (e.g., 13 months rolling + prior year for comparison).
+* **Load testing:** Validate LLM orchestration under realistic concurrency (concurrent chat sessions + dashboard refreshes); evaluate cache warm-up and aggregate refresh schedules; stress-test multi-protocol gateway.
+* **Fail-safe mode:** If a connector is disconnected, maintain read-only dashboard with last successful snapshot (if allowed by customer); degrade LLM features to cached KPIs when credits exhausted.
+* **Rate limiting & Budgets:** Enforce per-tenant rate limits on API, LLM calls, and dashboard queries; when LLM credits are exhausted, degrade to cached KPIs and queue non-urgent jobs; notify admins via Alerting & Notifications.
+* **Disaster recovery:** Backup Metadata DB, Unified Data DB, and Aggregates DB with RPO/RTO targets (e.g., RPO 1 hour, RTO 4 hours); periodic restore drills; multi-region replication for critical tenants.
+* **Legal & DPA:** Ensure clear clauses for ephemeral processing and explicit opt-in for any persistent export; data residency options for regulated industries.
+* **Incident management:** Automated detection, runbook automation, post-mortem templates; integrate with PagerDuty, Opsgenie, or ServiceNow.
+* **Cost optimization:** Per-tenant cost attribution; budget tracking; optimization recommendations (cache tuning, model selection, aggregate refresh frequency).
+
+---
+
+## 7. Technology Stack Recommendations
+
+| Layer                     | Component                  | Recommended Technologies                                      |
+| ------------------------- | -------------------------- | ------------------------------------------------------------- |
+| **Security & Governance** | Identity & Access          | Okta, Azure AD, Auth0, AWS Cognito                            |
+|                           | Secrets Management         | AWS KMS, Azure Key Vault, HashiCorp Vault, GCP KMS            |
+|                           | Audit & Compliance         | CloudTrail, Azure Monitor, Splunk, Datadog                    |
+|                           | DLP                        | AWS Macie, Azure Purview, Google DLP API                      |
+| **Ingestion**             | Multi-Protocol Gateway     | Kong, Apigee, AWS API Gateway, Azure API Management           |
+|                           | SFTP/File                  | AWS Transfer Family, Azure Files, custom SFTP containers      |
+|                           | Database Adapters          | Airbyte, Fivetran, custom JDBC/ODBC connectors                |
+|                           | Streaming                  | Kafka, AWS Kinesis, Azure Event Hubs, GCP Pub/Sub             |
+| **Processing**            | ETL/Transformation         | Apache Spark, AWS Glue, Azure Data Factory, dbt               |
+|                           | In-Memory Processing       | Redis, Memcached, Apache Ignite, Hazelcast                    |
+|                           | Data Quality               | Great Expectations, deequ, custom validation frameworks       |
+| **Intelligence**          | Semantic Metadata DB       | PostgreSQL, MySQL, Aurora, Cloud SQL                          |
+|                           | Aggregates DB              | BigQuery, Redshift, ClickHouse, Druid, Snowflake              |
+|                           | LLM Gateway                | LangChain, LlamaIndex, custom orchestration with OpenAI/Azure |
+|                           | Analytics Engine           | Presto, Trino, Apache Druid, custom SQL generators            |
+| **Presentation**          | Dashboards                 | React + D3.js, Vue + Chart.js, Tableau Embedded, Looker       |
+|                           | Report Generator           | python-pptx, ReportLab, Apache POI, custom templating         |
+|                           | Export Engine              | Pandas, Apache Arrow, custom CSV/JSON serializers             |
+| **Admin & Observability** | APM                        | Datadog, New Relic, Dynatrace, Elastic APM                    |
+|                           | Cost Monitoring            | CloudHealth, Kubecost, custom FinOps dashboards               |
+|                           | Incident Management        | PagerDuty, Opsgenie, ServiceNow                               |
+| **Infrastructure**        | Container Orchestration    | Kubernetes (EKS, AKS, GKE)                                    |
+|                           | Serverless                 | AWS Lambda, Azure Functions, Cloud Functions                  |
+|                           | Service Mesh               | Istio, Linkerd, AWS App Mesh                                  |
+|                           | Load Balancing             | ALB, NLB, Azure Load Balancer, Cloud Load Balancing           |
+
+---
+
+## 8. Appendix — Next Steps & Diagram Variants
+
+* **Option A:** Detailed sequence diagram for onboarding (per-file processing steps across all layers).
+* **Option B:** Component-level deployment diagram (showing specific managed services per cloud provider).
+* **Option C:** Security trust boundary diagram (highlight what data touches which boundary and encryption/IAM controls).
+* **Option D:** LLM orchestration flow diagram (prompt construction, model routing, response validation, metering).
+* **Option E:** Multi-tenant isolation architecture (namespace, network, data separation strategies).
+
+---
+
+*End of Architecture Document.*
