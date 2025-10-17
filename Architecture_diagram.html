@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: white;
+      /* Ensure the iframe has a white background */
+    }
+
+
+    :root {
+      /* Theme */
+      --bg: #0f172a;
+      /* page background */
+      --surface: #111827;
+      /* layer background */
+      --surface-border: #374151;
+      /* layer border */
+      --card: #1f2937;
+      /* section card background */
+      --card-border: #4b5563;
+      /* section card border */
+      --text: #e5e7eb;
+      /* primary text */
+      --muted: #cbd5e1;
+      /* secondary text */
+      --accent: #60a5fa;
+      /* accent color */
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --accent-border: rgba(96, 165, 250, 0.35);
+      --arrow: #94a3b8;
+      /* arrow color */
+      --chip-bg: #0b1220;
+      /* chip background */
+      --chip-border: #334155;
+      /* chip border */
+      --shadow: rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 600px at 50% -200px, #1f2937 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 16px 64px;
+      text-align: center;
+    }
+
+    .title {
+      font-weight: 800;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    /* Unified Layer Panel */
+    .layer {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.18)), var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px var(--shadow);
+      margin: 20px 0;
+      padding: 18px 16px 20px;
+    }
+
+    .layer-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .layer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .layer-desc {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Section cards: consistent across all layers */
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      justify-items: center;
+      align-items: stretch;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: #f8fafc;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Chips: consistent component blocks */
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .chip {
+      background: var(--chip-bg);
+      border: 1px dashed var(--chip-border);
+      color: var(--text);
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 220px;
+    }
+
+    /* Arrow between layers */
+    .arrow {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 6px;
+    }
+
+    .arrow::before {
+      content: "▼";
+      color: var(--arrow);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sections {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .chips {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .chips {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <title>Unified Architecture Visualization</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        /* Theme */
+        --bg: #0f172a;
+        /* page background */
+        --surface: #111827;
+        /* layer background */
+        --surface-border: #374151;
+        /* layer border */
+        --card: #1f2937;
+        /* section card background */
+        --card-border: #4b5563;
+        /* section card border */
+        --text: #e5e7eb;
+        /* primary text */
+        --muted: #cbd5e1;
+        /* secondary text */
+        --accent: #60a5fa;
+        /* accent color */
+        --accent-soft: rgba(96, 165, 250, 0.12);
+        --accent-border: rgba(96, 165, 250, 0.35);
+        --arrow: #94a3b8;
+        /* arrow color */
+        --chip-bg: #0b1220;
+        /* chip background */
+        --chip-border: #334155;
+        /* chip border */
+        --shadow: rgba(0, 0, 0, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        background: radial-gradient(1200px 600px at 50% -200px, #1f2937 0%, var(--bg) 60%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 16px 64px;
+        text-align: center;
+      }
+
+      .title {
+        font-weight: 800;
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 28px;
+      }
+
+      /* Unified Layer Panel */
+      .layer {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.18)), var(--surface);
+        border: 1px solid var(--surface-border);
+        border-radius: 16px;
+        box-shadow: 0 10px 28px var(--shadow);
+        margin: 20px 0;
+        padding: 18px 16px 20px;
+      }
+
+      .layer-header {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .layer-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: var(--text);
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+
+      .layer-desc {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Section cards: consistent across all layers */
+      .sections {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        justify-items: center;
+        align-items: stretch;
+      }
+
+      .section-card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 14px 12px;
+        width: 100%;
+        max-width: 560px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .section-title {
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 6px;
+        color: #f8fafc;
+      }
+
+      .section-sub {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      /* Chips: consistent component blocks */
+      .chips {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        justify-items: center;
+        align-items: center;
+      }
+
+      .chip {
+        background: var(--chip-bg);
+        border: 1px dashed var(--chip-border);
+        color: var(--text);
+        font-size: 12px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        width: 100%;
+        max-width: 220px;
+      }
+
+      /* Arrow between layers */
+      .arrow {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin: 10px 0 6px;
+      }
+
+      .arrow::before {
+        content: "▼";
+        color: var(--arrow);
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        margin-top: 24px;
+        color: #94a3b8;
+        font-size: 12px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .sections {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .chips {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .chips {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="title">End-to-End Data & AI Architecture</div>
+      <div class="subtitle">Security → Ingestion → Processing → Intelligence → AI Orchestration → Analytics →
+        Presentation → Admin → Infrastructure</div>
+
+      <!-- SECURITY & GOVERNANCE LAYER -->
+      <section class="layer">
+        <div class="layer-header">
+          <div class="layer-badge">SECURITY & GOVERNANCE LAYER</div>
+          <div class="layer-desc">Access, Secrets, Compliance, DLP</div>
+        </div>
+        <div class="sections">
+          <div class="section-card">
+            <div class="section-title">Identity & Access</div>
+            <div class="section-sub">SSO · SAML · RBAC · MFA</div>
+            <div class="chips">
+              <div class="chip">Policy Engine</div>
+              <div class="chip">Role Hierarchies</div>
+              <div class="chip">Adaptive MFA</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Secrets & Compliance</div>
+            <div class="section-sub">KMS · Vault · HSM · Logs · Forensics</div>
+            <div class="chips">
+              <div class="chip">Rotation & Leasing</div>
+              <div class="chip">Audit Trails</div>
+              <div class="chip">DLP Rules</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+
+      <!-- INGESTION LAYER -->
+      <section class="layer">
+        <div class="layer-header">
+          <div class="layer-badge">INGESTION LAYER</div>
+          <div class="layer-desc">Multi-Protocol Gateway & Source Monitoring</div>
+        </div>
+        <div class="sections">
+          <div class="section-card">
+            <div class="section-title">Multi-Protocol Gateway</div>
+            <div class="section-sub">Standardized endpoints & connectors</div>
+            <div class="chips">
+              <div class="chip">SFTP Connector</div>
+              <div class="chip">REST API</div>
+              <div class="chip">Database Adapters</div>
+              <div class="chip">Kafka Stream</div>
+              <div class="chip">GraphQL API</div>
+              <div class="chip">Files (S3/Blob)</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Source Registry & Health</div>
+            <div class="section-sub">Discovery, cataloging & heartbeat checks</div>
+            <div class="chips">
+              <div class="chip">SAP</div>
+              <div class="chip">Oracle</div>
+              <div class="chip">Salesforce</div>
+              <div class="chip">Dynamics</div>
+              <div class="chip">Custom APIs</div>
+              <div class="chip">Files</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+
+      <!-- PROCESSING LAYER -->
+      <section class="layer">
+        <div class="layer-header">
+          <div class="layer-badge">PROCESSING LAYER</div>
+          <div class="layer-desc">Quality, Transformations, In-Memory Runtime</div>
+        </div>
+        <div class="sections">
+          <div class="section-card">
+            <div class="section-title">Data Quality & Validation</div>
+            <div class="section-sub">Rules, profiling & detection</div>
+            <div class="chips">
+              <div class="chip">Schema Validation</div>
+              <div class="chip">Data Profiling</div>
+              <div class="chip">Anomaly Detection</div>
+              <div class="chip">Data Masking</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Transform & Map (Ephemeral)</div>
+            <div class="section-sub">ETL & enrichment with zero-persistence</div>
+            <div class="chips">
+              <div class="chip">ETL Pipeline</div>
+              <div class="chip">Field Mapping</div>
+              <div class="chip">Enrichment</div>
+              <div class="chip">Aggregation</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">In-Memory Engine</div>
+            <div class="section-sub">Real-time cache with TTL & auto-purge</div>
+            <div class="chips">
+              <div class="chip">TTL Cache</div>
+              <div class="chip">Auto-Purge</div>
+              <div class="chip">Stream Windows</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Runtime Controls</div>
+            <div class="section-sub">Idempotency & retries</div>
+            <div class="chips">
+              <div class="chip">Idempotent Ops</div>
+              <div class="chip">At-least-once</div>
+              <div class="chip">Backoff & Retry</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+
+      <!-- INTELLIGENCE LAYER -->
+      <section class="layer">
+        <div class="layer-header">
+          <div class="layer-badge">INTELLIGENCE LAYER</div>
+          <div class="layer-desc">Semantics, Metadata & Unified Stores</div>
+        </div>
+        <div class="sections">
+          <div class="section-card">
+            <div class="section-title">Semantic & Knowledge</div>
+            <div class="section-sub">Shared business meaning</div>
+            <div class="chips">
+              <div class="chip">KPI Definitions</div>
+              <div class="chip">Business Glossary</div>
+              <div class="chip">Metric Catalog</div>
+              <div class="chip">Dimension Models</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Metadata & Data Stores</div>
+            <div class="section-sub">Configs, schemas, formulas & materialized views</div>
+            <div class="chips">
+              <div class="chip">Metadata DB</div>
+              <div class="chip">Unified Data DB (UFS)</div>
+              <div class="chip">Aggregates DB</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+
+      <!-- AI / LLM ORCHESTRATION -->
+      <section class="layer">
+        <div class="layer-header">
+          <div class="layer-badge">AI / LLM ORCHESTRATION ENGINE</div>
+          <div class="layer-desc">Parsing, Contexting, Prompting & Validation</div>
+        </div>
+        <div class="sections">
+          <div class="section-card">
+            <div class="section-title">Orchestration Components</div>
+            <div class="section-sub">Deterministic control around LLMs</div>
+            <div class="chips">
+              <div class="chip">NL Query Parser</div>
+              <div class="chip">Context Builder</div>
+              <div class="chip">Prompt Templates</div>
+              <div class="chip">Response Validator</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">LLM Gateway (Multi-Model)</div>
+            <div class="section-sub">Provider abstraction & policy</div>
+            <div class="chips">
+              <div class="chip">GPT</div>
+              <div class="chip">Claude</div>
+              <div class="chip">Llama</div>
+              <div class="chip">Gemini</div>
+              <div class="chip">Custom</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+
+      <!-- ANALYTICS & COMPUTATION -->
+      <section class="layer">
+        <div class="layer-header">
+          <div class="layer-badge">ANALYTICS & COMPUTATION ENGINE</div>
+          <div class="layer-desc">Querying, Stats, Predictive & Trends</div>
+        </div>
+        <div class="sections">
+          <div class="section-card">
+            <div class="section-title">Core Analytics</div>
+            <div class="section-sub">Query generation & statistics</div>
+            <div class="chips">
+              <div class="chip">SQL Query Generator</div>
+              <div class="chip">Statistical Analysis</div>
+              <div class="chip">Trend Analysis</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Models</div>
+            <div class="section-sub">Predictive & prescriptive</div>
+            <div class="chips">
+              <div class="chip">Regression</div>
+              <div class="chip">Classification</div>
+              <div class="chip">Forecasting</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+
+      <!-- PRESENTATION LAYER -->
+      <section class="layer">
+        <div class="layer-header">
+          <div class="layer-badge">PRESENTATION LAYER</div>
+          <div class="layer-desc">Dashboards, Reports, Narratives & Exports</div>
+        </div>
+        <div class="sections">
+          <div class="section-card">
+            <div class="section-title">Experience</div>
+            <div class="section-sub">Interactive views & insights</div>
+            <div class="chips">
+              <div class="chip">Interactive Dashboards (React/Vue/BI)</div>
+              <div class="chip">Narrative Builder (Auto Insights)</div>
+              <div class="chip">Report Generator (PPTX/PDF/Excel)</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Distribution</div>
+            <div class="section-sub">Multi-channel delivery</div>
+            <div class="chips">
+              <div class="chip">Export Engine (API/Webhook)</div>
+              <div class="chip">Web Portal · Mobile App</div>
+              <div class="chip">Email · Slack/Teams · iFrames</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+
+      <!-- ADMINISTRATION & OBSERVABILITY -->
+      <section class="layer">
+        <div class="layer-header">
+          <div class="layer-badge">ADMINISTRATION & OBSERVABILITY LAYER</div>
+          <div class="layer-desc">Admin, Users, Workflows, Alerting, SLAs & Incidents</div>
+        </div>
+        <div class="sections">
+          <div class="section-card">
+            <div class="section-title">Control & Workflow</div>
+            <div class="section-sub">Admin & orchestration</div>
+            <div class="chips">
+              <div class="chip">Admin Portal</div>
+              <div class="chip">User Management</div>
+              <div class="chip">Workflow Designer</div>
+              <div class="chip">Alerting & Notifications</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Ops & Reliability</div>
+            <div class="section-sub">Performance, costs & SLAs</div>
+            <div class="chips">
+              <div class="chip">APM Performance Monitoring</div>
+              <div class="chip">Cost Monitoring & Optimization</div>
+              <div class="chip">SLA Dashboard</div>
+              <div class="chip">Incident Management</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+
+      <!-- INFRASTRUCTURE LAYER -->
+      <section class="layer">
+        <div class="layer-header">
+          <div class="layer-badge">INFRASTRUCTURE LAYER</div>
+          <div class="layer-desc">Runtime, Scale & Resilience</div>
+        </div>
+        <div class="sections">
+          <div class="section-card">
+            <div class="section-title">Runtime & Platform</div>
+            <div class="section-sub">Containers, serverless & cloud-native</div>
+            <div class="chips">
+              <div class="chip">Kubernetes</div>
+              <div class="chip">Serverless</div>
+              <div class="chip">Cloud-Native Services</div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-title">Resilience & Scale</div>
+            <div class="section-sub">Reliability patterns</div>
+            <div class="chips">
+              <div class="chip">Auto-Scaling</div>
+              <div class="chip">Load Balancing</div>
+              <div class="chip">Service Mesh</div>
+              <div class="chip">Circuit Breakers</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">Unified Architecture Visualization</div>
+    </div>
+  </body>
+
+  </html>
+
+
+
+  <script>
+
+  </script>
+</body>
+
+</html>

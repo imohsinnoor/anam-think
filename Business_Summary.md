@@ -37,17 +37,19 @@ The **AI Financial Insights Platform** is an intelligent, secure, and compliance
 
 ## 4. Platform Architecture Summary
 
-The platform is organized into **seven logical layers**, each with distinct responsibilities:
+The platform is organized into **nine logical layers** with modular, independent components. This modular design enables independent scaling, technology flexibility, and clear separation of concerns:
 
 | Layer                                  | Description                                                                                      | Key Components                                                                                                        |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | **1. Security & Governance**           | Cross-cutting security, compliance, and governance controls applied to all layers.               | Identity & Access (SSO/SAML/RBAC/MFA), Secrets Management (KMS/Vault/HSM), Audit & Compliance, DLP                   |
 | **2. Ingestion**                       | Secure, scalable ingestion of financial data from diverse source systems.                        | Multi-Protocol Gateway (SFTP, REST, DB, Kafka, GraphQL, Files), Source System Registry & Health Monitor              |
 | **3. Processing**                      | Ephemeral transformation, validation, and aggregation of raw financial data with zero persistence. | Data Quality & Validation, Transformation & Mapping (Ephemeral), In-Memory Processing Engine (Zero-Persistence)      |
-| **4. Intelligence**                    | Semantic modeling, AI orchestration, and advanced analytics powered by LLMs.                     | Semantic & Knowledge Layer (Metadata DB + Unified Data DB + Aggregates DB), AI/LLM Orchestration, Analytics & Computation Engine |
-| **5. Presentation**                    | Deliver insights through interactive dashboards, automated reports, and multi-channel distribution. | Interactive Dashboards, Report Generator (PPTX/PDF/Excel), Narrative Builder, Export Engine, Multi-Channel Distribution |
-| **6. Administration & Observability**  | Platform administration, user management, monitoring, and operational excellence.                | Admin Portal, User Management, Workflow Designer, Alerting, APM, Cost Monitoring, SLA Dashboard, Incident Management |
-| **7. Infrastructure**                  | Cloud-native, scalable, resilient infrastructure foundation.                                     | Kubernetes, Serverless, Auto-Scaling, Load Balancing, Service Mesh, Circuit Breakers                                 |
+| **4. Intelligence**                    | Semantic modeling and knowledge management with persistent storage.                              | Semantic & Knowledge Layer, Metadata DB (Configs/Schema), Unified Data DB (UFS), Aggregates DB (Materialized Views)  |
+| **5. AI / LLM Orchestration**          | Deterministic control layer around LLMs for safe, cost-effective NL processing.                  | NL Query Parser, Context Builder, Prompt Templates, Response Validator, LLM Gateway (GPT-4/Claude/Llama/Gemini)      |
+| **6. Analytics & Computation**         | Advanced analytics, statistical analysis, and predictive modeling.                               | SQL Query Generator, Query Optimizer, Statistical Analysis, Trend Analysis, Predictive Models (Regression/Forecasting) |
+| **7. Presentation**                    | Deliver insights through interactive dashboards, automated reports, and multi-channel distribution. | Interactive Dashboards, Report Generator (PPTX/PDF/Excel), Narrative Builder, Export Engine, Multi-Channel Distribution |
+| **8. Administration & Observability**  | Platform administration, user management, monitoring, and operational excellence.                | Admin Portal, User Management, Workflow Designer, Alerting, APM, Cost Monitoring, SLA Dashboard, Incident Management |
+| **9. Infrastructure**                  | Cloud-native, scalable, resilient infrastructure foundation.                                     | Kubernetes, Serverless, Auto-Scaling, Load Balancing, Service Mesh, Circuit Breakers                                 |
 
 ---
 
@@ -121,8 +123,8 @@ Notes:
 
 ### 6.5 End-to-End Pricing Flow (From Onboarding to Usage)
 
-1. Onboarding (One-Time): Select Standard/Accelerated/Custom package → billed at kickoff.
-2. Base Subscription (Recurring): Choose Starter/Professional/Enterprise → billed monthly/annually.
+1. Onboarding (One-Time): Select Standard/Accelerated/Custom package -> billed at kickoff.
+2. Base Subscription (Recurring): Choose Starter/Professional/Enterprise -> billed monthly/annually.
 3. Hosting Selection: Default managed SaaS; optionally add dedicated tenancy or customer-hosted data layer surcharge (all three databases).
 4. LLM Credits: Monthly included credits apply first; overages billed automatically or offset by pre-purchased credit packs. BYO LLM routes model costs to your cloud bill plus our orchestration fee.
 5. Usage Add-Ons: Any extra connectors, users, environments, or presentation packs added mid-cycle are prorated.
@@ -144,5 +146,3 @@ Notes:
 The AI Financial Insights Platform bridges the gap between financial data silos and executive decision-making. By combining secure data processing, advanced analytics, and generative AI, it empowers finance leaders to spend less time preparing reports and more time acting on insights — while ensuring complete data control, compliance, and transparency.
 
 ---
-
-*End of Business Summary*

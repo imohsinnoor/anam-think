@@ -4,46 +4,46 @@ This document provides a **comprehensive, production-ready onboarding toolkit** 
 
 ---
 
-## 📋 **Onboarding Process Overview**
+## Onboarding Process Overview
 
 ```text
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                        ONBOARDING WORKFLOW (4 PHASES)                            │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                  │
-│  Phase 1: DISCOVERY & PRE-ONBOARDING (Week 1)                                   │
-│  ├─ System Discovery Questionnaire                                              │
-│  ├─ Data Source Inventory                                                       │
-│  ├─ Security & Compliance Acknowledgment                                        │
-│  └─ Customer Onboarding Checklist (Master Tracker)                              │
-│                                                                                  │
-│  Phase 2: DATA MAPPING & VALIDATION (Week 2-3)                                  │
-│  ├─ Chart of Accounts (COA) Template                                            │
-│  ├─ General Ledger (GL) Extract Template                                        │
-│  ├─ P&L, Budget, Inventory Mapping Templates                                    │
-│  ├─ Data Dictionary & Field Mapping                                             │
-│  ├─ Schema Compliance Report (Auto-Generated)                                   │
-│  └─ Data Quality Report (Auto-Generated)                                        │
-│                                                                                  │
-│  Phase 3: CONFIGURATION & TESTING (Week 3-4)                                    │
-│  ├─ Connection Configuration                                                    │
-│  ├─ Role & Access Matrix                                                        │
-│  ├─ KPI & Visualization Mapping                                                 │
-│  ├─ Integration Test Plan                                                       │
-│  └─ Dashboard Layout Approval                                                   │
-│                                                                                  │
-│  Phase 4: GO-LIVE & HANDOVER (Week 4-5)                                         │
-│  ├─ Customer Handover Document                                                  │
-│  ├─ Training & User Guide                                                       │
-│  ├─ Feedback & Improvement Form                                                 │
-│  └─ Scheduled Refresh & Monitoring Setup                                        │
-│                                                                                  │
-└─────────────────────────────────────────────────────────────────────────────────┘
++---------------------------------------------------------------------------------+
+|                        ONBOARDING WORKFLOW (4 PHASES)                           |
++---------------------------------------------------------------------------------+
+|                                                                                 |
+|  Phase 1: DISCOVERY & PRE-ONBOARDING (Week 1)                                  |
+|  +-- System Discovery Questionnaire                                            |
+|  +-- Data Source Inventory                                                     |
+|  +-- Security & Compliance Acknowledgment                                      |
+|  +-- Customer Onboarding Checklist (Master Tracker)                            |
+|                                                                                 |
+|  Phase 2: DATA MAPPING & VALIDATION (Week 2-3)                                 |
+|  +-- Chart of Accounts (COA) Template                                          |
+|  +-- General Ledger (GL) Extract Template                                      |
+|  +-- P&L, Budget, Inventory Mapping Templates                                  |
+|  +-- Data Dictionary & Field Mapping                                           |
+|  +-- Schema Compliance Report (Auto-Generated)                                 |
+|  +-- Data Quality Report (Auto-Generated)                                      |
+|                                                                                 |
+|  Phase 3: CONFIGURATION & TESTING (Week 3-4)                                   |
+|  +-- Connection Configuration                                                  |
+|  +-- Role & Access Matrix                                                      |
+|  +-- KPI & Visualization Mapping                                               |
+|  +-- Integration Test Plan                                                     |
+|  +-- Dashboard Layout Approval                                                 |
+|                                                                                 |
+|  Phase 4: GO-LIVE & HANDOVER (Week 4-5)                                        |
+|  +-- Customer Handover Document                                                |
+|  +-- Training & User Guide                                                     |
+|  +-- Feedback & Improvement Form                                               |
+|  +-- Scheduled Refresh & Monitoring Setup                                      |
+|                                                                                 |
++---------------------------------------------------------------------------------+
 ```
 
 ---
 
-## 🔍 **PHASE 1: DISCOVERY & PRE-ONBOARDING**
+## PHASE 1: DISCOVERY & PRE-ONBOARDING
 
 ### **Template 1: Customer Onboarding Checklist (Master Tracker)**
 
@@ -90,12 +90,12 @@ This document provides a **comprehensive, production-ready onboarding toolkit** 
 **Example Questions:**
 
 ```text
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
                       SYSTEM DISCOVERY QUESTIONNAIRE
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
 
 SECTION A: COMPANY INFORMATION
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 1. Company Name: _____________________________________________________________
 2. Industry: _________________________________________________________________
 3. Fiscal Year End: __________________________________________________________
@@ -104,31 +104,31 @@ SECTION A: COMPANY INFORMATION
 6. Number of Users (Estimated): ______________________________________________
 
 SECTION B: ERP & FINANCE SYSTEMS
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 7. Primary ERP System:
-   ☐ SAP (Version: ________)    ☐ Oracle Financials (Version: ________)
-   ☐ NetSuite                   ☐ Microsoft Dynamics (Version: ________)
-   ☐ QuickBooks                 ☐ Sage Intacct
-   ☐ Custom/Other: _________________________________________________________
+   [ ] SAP (Version: ________)    [ ] Oracle Financials (Version: ________)
+   [ ] NetSuite                   [ ] Microsoft Dynamics (Version: ________)
+   [ ] QuickBooks                 [ ] Sage Intacct
+   [ ] Custom/Other: _________________________________________________________
 
 8. Additional Finance Systems in Use:
-   ☐ Salesforce CRM             ☐ Workday HCM
-   ☐ Anaplan (Planning)         ☐ Adaptive Insights
-   ☐ Excel-based systems        ☐ Other: _____________________________________
+   [ ] Salesforce CRM             [ ] Workday HCM
+   [ ] Anaplan (Planning)         [ ] Adaptive Insights
+   [ ] Excel-based systems        [ ] Other: _____________________________________
 
 9. Database Type (if applicable):
-   ☐ PostgreSQL   ☐ MySQL   ☐ SQL Server   ☐ Oracle DB   ☐ SAP HANA
-   ☐ Other: _________________________________________________________________
+   [ ] PostgreSQL   [ ] MySQL   [ ] SQL Server   [ ] Oracle DB   [ ] SAP HANA
+   [ ] Other: _________________________________________________________________
 
 10. Current Data Extraction Method:
-    ☐ Manual CSV/Excel exports
-    ☐ Scheduled batch jobs (SFTP)
-    ☐ Direct database connection
-    ☐ API integration
-    ☐ Don't know / Need guidance
+    [ ] Manual CSV/Excel exports
+    [ ] Scheduled batch jobs (SFTP)
+    [ ] Direct database connection
+    [ ] API integration
+    [ ] Don't know / Need guidance
 
 SECTION C: DATA LANDSCAPE
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 11. Chart of Accounts (COA) Structure:
     - Number of GL Accounts: _________________________________________________
     - Number of Levels in Hierarchy: _________________________________________
@@ -136,45 +136,45 @@ SECTION C: DATA LANDSCAPE
 
 12. Historical Data Availability:
     - How many years of historical data? _____________________________________
-    - Data completeness: ☐ Complete  ☐ Partial  ☐ Unknown
+    - Data completeness: [ ] Complete  [ ] Partial  [ ] Unknown
 
 13. Data Refresh Frequency Requirement:
-    ☐ Real-time (streaming)      ☐ Hourly
-    ☐ Daily                      ☐ Weekly
-    ☐ Monthly                    ☐ On-demand only
+    [ ] Real-time (streaming)      [ ] Hourly
+    [ ] Daily                      [ ] Weekly
+    [ ] Monthly                    [ ] On-demand only
 
 14. Data Volume (Estimated):
     - GL Transactions per month: _____________________________________________
-    - Total data size: ☐ < 1 GB  ☐ 1-10 GB  ☐ 10-100 GB  ☐ > 100 GB
+    - Total data size: [ ] < 1 GB  [ ] 1-10 GB  [ ] 10-100 GB  [ ] > 100 GB
 
 SECTION D: SECURITY & COMPLIANCE
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 15. Authentication Method:
-    ☐ SSO/SAML (Provider: ___________________________________________________)
-    ☐ Username/Password
-    ☐ OAuth 2.0
-    ☐ Client Certificates
+    [ ] SSO/SAML (Provider: ___________________________________________________)
+    [ ] Username/Password
+    [ ] OAuth 2.0
+    [ ] Client Certificates
 
 16. Data Residency Requirements:
-    ☐ No restrictions (SaaS default)
-    ☐ Must remain in specific region: ________________________________________
-    ☐ Must be hosted in our VPC/VNet (customer-hosted data layer)
+    [ ] No restrictions (SaaS default)
+    [ ] Must remain in specific region: ________________________________________
+    [ ] Must be hosted in our VPC/VNet (customer-hosted data layer)
 
 17. Compliance Requirements:
-    ☐ SOC 2 Type II              ☐ GDPR
-    ☐ HIPAA                      ☐ PCI-DSS
-    ☐ ISO 27001                  ☐ Other: ____________________________________
+    [ ] SOC 2 Type II              [ ] GDPR
+    [ ] HIPAA                      [ ] PCI-DSS
+    [ ] ISO 27001                  [ ] Other: ____________________________________
 
 SECTION E: USE CASES & REQUIREMENTS
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 18. Primary Use Cases (Select all that apply):
-    ☐ Monthly/Quarterly financial close reporting
-    ☐ Budget vs Actual analysis
-    ☐ Executive dashboards for board meetings
-    ☐ Ad-hoc financial analysis (LLM chatbot)
-    ☐ Automated presentation generation
-    ☐ Forecasting & predictive analytics
-    ☐ Other: _________________________________________________________________
+    [ ] Monthly/Quarterly financial close reporting
+    [ ] Budget vs Actual analysis
+    [ ] Executive dashboards for board meetings
+    [ ] Ad-hoc financial analysis (LLM chatbot)
+    [ ] Automated presentation generation
+    [ ] Forecasting & predictive analytics
+    [ ] Other: _________________________________________________________________
 
 19. Key Stakeholders & Roles:
     - Executive Sponsor: _____________________________________________________
@@ -187,7 +187,7 @@ SECTION E: USE CASES & REQUIREMENTS
     ________________________________________________________________________
     ________________________________________________________________________
 
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
 ```
 
 ---
@@ -222,9 +222,9 @@ SECTION E: USE CASES & REQUIREMENTS
 **Example Content:**
 
 ```text
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
            SECURITY & COMPLIANCE ACKNOWLEDGMENT FORM
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
 
 Customer: ___________________________________________________________________
 Date: _______________________________________________________________________
@@ -233,45 +233,45 @@ This form confirms mutual understanding of data handling, security, and
 compliance requirements for the AI Financial Insights Platform integration.
 
 SECTION 1: DATA HANDLING ACKNOWLEDGMENTS
-───────────────────────────────────────────────────────────────────────────────
-☐ I acknowledge that raw transactional data is processed in-memory with no 
+-------------------------------------------------------------------------------
+[ ] I acknowledge that raw transactional data is processed in-memory with no 
   retention of untransformed source data.
 
-☐ I understand that transformed financial data is stored in three encrypted 
+[ ] I understand that transformed financial data is stored in three encrypted 
   databases: Metadata DB, Unified Data DB, and Aggregates DB.
 
-☐ I acknowledge the option to host Unified Data DB and Aggregates DB in our 
-  own VPC/VNet for data residency (if selected: ☐ Yes ☐ No).
+[ ] I acknowledge the option to host Unified Data DB and Aggregates DB in our 
+  own VPC/VNet for data residency (if selected: [ ] Yes [ ] No).
 
-☐ I understand that audit logs store metadata and aggregated counters, not 
+[ ] I understand that audit logs store metadata and aggregated counters, not 
   raw PII or financial rows.
 
 SECTION 2: ACCESS CONTROL
-───────────────────────────────────────────────────────────────────────────────
-☐ We will implement SSO/SAML for user authentication (if applicable).
+-------------------------------------------------------------------------------
+[ ] We will implement SSO/SAML for user authentication (if applicable).
 
-☐ We will define role-based access control (RBAC) with least privilege.
+[ ] We will define role-based access control (RBAC) with least privilege.
 
-☐ We acknowledge that all access events are logged for audit purposes.
+[ ] We acknowledge that all access events are logged for audit purposes.
 
 SECTION 3: COMPLIANCE REQUIREMENTS
-───────────────────────────────────────────────────────────────────────────────
-☐ We require SOC 2 Type II compliance evidence (provided annually).
+-------------------------------------------------------------------------------
+[ ] We require SOC 2 Type II compliance evidence (provided annually).
 
-☐ We require GDPR data subject request automation (if applicable).
+[ ] We require GDPR data subject request automation (if applicable).
 
-☐ We require data retention policies aligned with our internal policies 
+[ ] We require data retention policies aligned with our internal policies 
   (default: 13 months rolling + prior year).
 
 SECTION 4: DATA PROCESSING AGREEMENT (DPA)
-───────────────────────────────────────────────────────────────────────────────
-☐ We have reviewed and agree to the Data Processing Agreement (DPA).
+-------------------------------------------------------------------------------
+[ ] We have reviewed and agree to the Data Processing Agreement (DPA).
 
-☐ We acknowledge that data exports require explicit user action and are 
+[ ] We acknowledge that data exports require explicit user action and are 
   subject to DLP controls.
 
 SIGNATURES
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 Customer Authorized Signatory:
 
 Name: _______________________________________________________________________
@@ -286,12 +286,12 @@ Title: ______________________________________________________________________
 Signature: __________________________________________________________________
 Date: _______________________________________________________________________
 
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
 ```
 
 ---
 
-## 🗺️ **PHASE 2: DATA MAPPING & VALIDATION**
+## PHASE 2: DATA MAPPING & VALIDATION
 
 ### **Template 5: Chart of Accounts (COA) Template**
 
@@ -465,9 +465,9 @@ Date: _______________________________________________________________________
 **Example:**
 
 ```text
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
                         SCHEMA COMPLIANCE REPORT
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
 
 Customer: Acme Corporation
 Upload Date: 2024-01-20 14:35:22 UTC
@@ -475,45 +475,45 @@ File Name: GL_Extract_2024-01.csv
 File Size: 2.3 MB
 Total Rows: 15,247
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 OVERALL COMPLIANCE SCORE: 92% (GOOD)
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 
 SECTION 1: REQUIRED FIELDS
-───────────────────────────────────────────────────────────────────────────────
-✓ Transaction Date: PRESENT (15,247 rows, 100% populated)
-✓ Journal ID: PRESENT (15,247 rows, 100% populated)
-✓ Account Code: PRESENT (15,247 rows, 100% populated)
-✓ Debit: PRESENT (7,823 rows with values)
-✓ Credit: PRESENT (7,424 rows with values)
-✓ Currency: PRESENT (15,247 rows, 100% populated)
-⚠ Exchange Rate: PARTIAL (12,150 rows populated, 3,097 missing)
-  → Action: Missing exchange rates for EUR and GBP transactions
-  → Impact: Multi-currency conversions may be inaccurate
+-------------------------------------------------------------------------------
+[OK] Transaction Date: PRESENT (15,247 rows, 100% populated)
+[OK] Journal ID: PRESENT (15,247 rows, 100% populated)
+[OK] Account Code: PRESENT (15,247 rows, 100% populated)
+[OK] Debit: PRESENT (7,823 rows with values)
+[OK] Credit: PRESENT (7,424 rows with values)
+[OK] Currency: PRESENT (15,247 rows, 100% populated)
+[WARN] Exchange Rate: PARTIAL (12,150 rows populated, 3,097 missing)
+  -> Action: Missing exchange rates for EUR and GBP transactions
+  -> Impact: Multi-currency conversions may be inaccurate
 
 SECTION 2: DATA TYPE VALIDATION
-───────────────────────────────────────────────────────────────────────────────
-✓ Transaction Date: Valid date format (YYYY-MM-DD)
-✓ Debit: Valid decimal (precision 18, scale 2)
-✓ Credit: Valid decimal (precision 18, scale 2)
-✗ Account Code: 23 rows with invalid characters (special chars: @, #, $)
-  → Rows: 145, 892, 1203, 1456, 2341, ... (see detailed log)
-  → Action: Clean account codes or provide mapping
-✓ Currency: Valid ISO 4217 codes (USD, EUR, GBP, JPY)
+-------------------------------------------------------------------------------
+[OK] Transaction Date: Valid date format (YYYY-MM-DD)
+[OK] Debit: Valid decimal (precision 18, scale 2)
+[OK] Credit: Valid decimal (precision 18, scale 2)
+[FAIL] Account Code: 23 rows with invalid characters (special chars: @, #, $)
+  -> Rows: 145, 892, 1203, 1456, 2341, ... (see detailed log)
+  -> Action: Clean account codes or provide mapping
+[OK] Currency: Valid ISO 4217 codes (USD, EUR, GBP, JPY)
 
 SECTION 3: BUSINESS RULE VALIDATION
-───────────────────────────────────────────────────────────────────────────────
-✓ Debit/Credit Balance: All journal entries balanced (15,247 rows)
-✗ Account Code Existence: 47 account codes not found in COA
-  → Missing Accounts: 9999, 8888, 7777, ... (see detailed list)
-  → Action: Add missing accounts to COA or remap
-⚠ Future Dates: 12 transactions dated in the future
-  → Dates: 2024-02-15, 2024-03-01, ... (see detailed list)
-  → Action: Confirm if these are accruals or data entry errors
-✓ Duplicate Detection: No duplicate journal IDs found
+-------------------------------------------------------------------------------
+[OK] Debit/Credit Balance: All journal entries balanced (15,247 rows)
+[FAIL] Account Code Existence: 47 account codes not found in COA
+  -> Missing Accounts: 9999, 8888, 7777, ... (see detailed list)
+  -> Action: Add missing accounts to COA or remap
+[WARN] Future Dates: 12 transactions dated in the future
+  -> Dates: 2024-02-15, 2024-03-01, ... (see detailed list)
+  -> Action: Confirm if these are accruals or data entry errors
+[OK] Duplicate Detection: No duplicate journal IDs found
 
 SECTION 4: DATA QUALITY METRICS
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 Completeness:
   - Transaction Date: 100%
   - Account Code: 100%
@@ -531,24 +531,24 @@ Validity:
   - Account codes: 99.7% valid (47 invalid)
 
 SECTION 5: AUTO-MAPPING SUGGESTIONS
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 High Confidence (>95%):
-  ✓ Account 1111 → UFS: CASH_BANK (100% confidence)
-  ✓ Account 1120 → UFS: ACCOUNTS_RECEIVABLE (100% confidence)
-  ✓ Account 4100 → UFS: PRODUCT_REVENUE (98% confidence)
-  ✓ Account 5100 → UFS: COGS_MATERIALS (97% confidence)
+  [OK] Account 1111 -> UFS: CASH_BANK (100% confidence)
+  [OK] Account 1120 -> UFS: ACCOUNTS_RECEIVABLE (100% confidence)
+  [OK] Account 4100 -> UFS: PRODUCT_REVENUE (98% confidence)
+  [OK] Account 5100 -> UFS: COGS_MATERIALS (97% confidence)
 
 Medium Confidence (80-95%):
-  ⚠ Account 6350 → UFS: OPEX_MARKETING (85% confidence)
-    → Alternate: OPEX_SALES (82% confidence)
-    → Action: Please confirm mapping
+  [WARN] Account 6350 -> UFS: OPEX_MARKETING (85% confidence)
+    -> Alternate: OPEX_SALES (82% confidence)
+    -> Action: Please confirm mapping
 
 Low Confidence (<80%):
-  ⚠ Account 9999 → UFS: UNKNOWN (0% confidence)
-    → Action: Manual mapping required
+  [WARN] Account 9999 -> UFS: UNKNOWN (0% confidence)
+    -> Action: Manual mapping required
 
 SECTION 6: RECOMMENDED ACTIONS
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 Priority 1 (Blocker):
   1. Provide exchange rates for 3,097 multi-currency transactions
   2. Clean or remap 23 account codes with invalid characters
@@ -563,17 +563,17 @@ Priority 3 (Medium):
   7. Populate missing cost centers (5,336 rows) for dimensional analysis
 
 SECTION 7: NEXT STEPS
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 1. Review this report with your team
 2. Address Priority 1 blockers
 3. Schedule mapping confirmation session (30 min)
 4. Re-upload corrected file OR confirm "proceed with warnings"
 5. Once approved, we will transform data to Unified Financial Schema (UFS)
 
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
 Report Generated: 2024-01-20 14:35:45 UTC
 Contact: support@platform.com | Slack: #customer-acme
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
 ```
 
 ---
@@ -590,20 +590,20 @@ Contact: support@platform.com | Slack: #customer-acme
 
 | Metric Category | Metric Name | Expected | Actual | Pass/Fail | Score | Details |
 |-----------------|-------------|----------|--------|-----------|-------|---------|
-| **Completeness** | Transaction Date populated | 100% | 100% | ✓ Pass | 100% | 15,247 / 15,247 |
-| | Account Code populated | 100% | 100% | ✓ Pass | 100% | 15,247 / 15,247 |
-| | Description populated | 80% | 87% | ✓ Pass | 109% | 13,265 / 15,247 |
-| | Cost Center populated | 70% | 65% | ⚠ Warning | 93% | 9,911 / 15,247 |
-| **Validity** | Valid date format | 100% | 99.9% | ⚠ Warning | 99.9% | 12 future dates |
-| | Valid currency codes | 100% | 100% | ✓ Pass | 100% | All ISO 4217 |
-| | Valid account codes | 100% | 99.7% | ⚠ Warning | 99.7% | 47 not in COA |
-| | Debit/Credit balance | 100% | 100% | ✓ Pass | 100% | All balanced |
-| **Uniqueness** | Unique journal IDs | 100% | 100% | ✓ Pass | 100% | No duplicates |
-| | Unique transactions | 99% | 99.8% | ✓ Pass | 101% | 32 potential dupes |
-| **Accuracy** | Exchange rate present | 100% | 79.7% | ✗ Fail | 79.7% | 3,097 missing |
-| | Account code format | 100% | 99.8% | ⚠ Warning | 99.8% | 23 invalid chars |
-| **Consistency** | Currency consistency | 100% | 100% | ✓ Pass | 100% | USD, EUR, GBP, JPY |
-| | Entity consistency | 100% | 100% | ✓ Pass | 100% | US-CORP only |
+| **Completeness** | Transaction Date populated | 100% | 100% | [OK] Pass | 100% | 15,247 / 15,247 |
+| | Account Code populated | 100% | 100% | [OK] Pass | 100% | 15,247 / 15,247 |
+| | Description populated | 80% | 87% | [OK] Pass | 109% | 13,265 / 15,247 |
+| | Cost Center populated | 70% | 65% | [WARN] Warning | 93% | 9,911 / 15,247 |
+| **Validity** | Valid date format | 100% | 99.9% | [WARN] Warning | 99.9% | 12 future dates |
+| | Valid currency codes | 100% | 100% | [OK] Pass | 100% | All ISO 4217 |
+| | Valid account codes | 100% | 99.7% | [WARN] Warning | 99.7% | 47 not in COA |
+| | Debit/Credit balance | 100% | 100% | [OK] Pass | 100% | All balanced |
+| **Uniqueness** | Unique journal IDs | 100% | 100% | [OK] Pass | 100% | No duplicates |
+| | Unique transactions | 99% | 99.8% | [OK] Pass | 101% | 32 potential dupes |
+| **Accuracy** | Exchange rate present | 100% | 79.7% | [FAIL] Fail | 79.7% | 3,097 missing |
+| | Account code format | 100% | 99.8% | [WARN] Warning | 99.8% | 23 invalid chars |
+| **Consistency** | Currency consistency | 100% | 100% | [OK] Pass | 100% | USD, EUR, GBP, JPY |
+| | Entity consistency | 100% | 100% | [OK] Pass | 100% | US-CORP only |
 | **Overall Score** | | | | | **96%** | **GOOD** |
 
 **Score Interpretation:**
@@ -614,7 +614,7 @@ Contact: support@platform.com | Slack: #customer-acme
 
 ---
 
-## ⚙️ **PHASE 3: CONFIGURATION & TESTING**
+## PHASE 3: CONFIGURATION & TESTING
 
 ### **Template 11: Connection Configuration Sheet**
 
@@ -628,8 +628,8 @@ Contact: support@platform.com | Slack: #customer-acme
 
 | Connection Name | Source System | Connection Type | Host/Endpoint | Port | Database/Schema | Authentication Method | Username | Password/Key Location | IP Whitelist | Data Refresh Schedule | Test Status | Notes |
 |-----------------|---------------|-----------------|---------------|------|-----------------|----------------------|----------|----------------------|--------------|----------------------|-------------|-------|
-| SAP-PROD | SAP ERP | Database Direct | sap-prod.company.com | 30015 | SAPABAP1 | Database User | SAPUSER01 | Vault Entry #1234 | 203.0.113.0/24 | Daily at 02:00 UTC | ✓ Passed | Production instance |
-| NetSuite-API | NetSuite | REST API | https://api.netsuite.com | 443 | Account 12345 | OAuth 2.0 | | API Key in Portal | N/A | Real-time | ✓ Passed | |
+| SAP-PROD | SAP ERP | Database Direct | sap-prod.company.com | 30015 | SAPABAP1 | Database User | SAPUSER01 | Vault Entry #1234 | 203.0.113.0/24 | Daily at 02:00 UTC | [OK] Passed | Production instance |
+| NetSuite-API | NetSuite | REST API | https://api.netsuite.com | 443 | Account 12345 | OAuth 2.0 | | API Key in Portal | N/A | Real-time | [OK] Passed | |
 | SFTP-Budgets | File Server | SFTP | sftp.company.com | 22 | /finance/budgets | SSH Key | finance_user | SSH Key in Vault | 198.51.100.0/24 | Monthly on 1st | Pending | |
 
 ---
@@ -695,24 +695,24 @@ Contact: support@platform.com | Slack: #customer-acme
 
 | Test ID | Test Case | Expected Result | Actual Result | Status | Tested By | Test Date | Notes |
 |---------|-----------|-----------------|---------------|--------|-----------|-----------|-------|
-| TC-001 | Connect to SAP ERP via database | Connection successful, no errors | Connection successful | ✓ Pass | John Doe | 2024-01-22 | |
-| TC-002 | Pull sample GL data (100 rows) | 100 rows retrieved, all fields populated | 100 rows retrieved | ✓ Pass | Jane Smith | 2024-01-22 | |
-| TC-003 | Validate GL data schema | All required fields present, valid data types | All fields valid | ✓ Pass | Our Team | 2024-01-22 | |
-| TC-004 | Auto-map COA to UFS | 95%+ confidence for all accounts | 97% confidence | ✓ Pass | Our Team | 2024-01-23 | |
-| TC-005 | Transform GL to UFS | All transactions transformed, no errors | 98 of 100 transformed | ⚠ Warning | Our Team | 2024-01-23 | 2 rows failed (invalid account codes) |
-| TC-006 | Load data to Unified Data DB | All data loaded, row counts match | Row counts match | ✓ Pass | Our Team | 2024-01-23 | |
-| TC-007 | Generate aggregates | Aggregates created for all KPIs | All KPIs generated | ✓ Pass | Our Team | 2024-01-24 | |
-| TC-008 | Dashboard preview | All widgets render correctly | All widgets OK | ✓ Pass | Both | 2024-01-24 | |
-| TC-009 | LLM chatbot query | "Show Q4 revenue by region" returns correct data | Correct data returned | ✓ Pass | Both | 2024-01-25 | |
-| TC-010 | Export to CSV | CSV export completes, data accurate | Export successful | ✓ Pass | Jane Smith | 2024-01-25 | |
-| TC-011 | Scheduled refresh | Daily refresh runs at 02:00 UTC | Refresh completed | ✓ Pass | Our Team | 2024-01-26 | Monitored for 3 days |
-| TC-012 | User access control | Viewer role cannot export data | Export blocked | ✓ Pass | Alice Williams | 2024-01-26 | |
+| TC-001 | Connect to SAP ERP via database | Connection successful, no errors | Connection successful | [OK] Pass | John Doe | 2024-01-22 | |
+| TC-002 | Pull sample GL data (100 rows) | 100 rows retrieved, all fields populated | 100 rows retrieved | [OK] Pass | Jane Smith | 2024-01-22 | |
+| TC-003 | Validate GL data schema | All required fields present, valid data types | All fields valid | [OK] Pass | Our Team | 2024-01-22 | |
+| TC-004 | Auto-map COA to UFS | 95%+ confidence for all accounts | 97% confidence | [OK] Pass | Our Team | 2024-01-23 | |
+| TC-005 | Transform GL to UFS | All transactions transformed, no errors | 98 of 100 transformed | [WARN] Warning | Our Team | 2024-01-23 | 2 rows failed (invalid account codes) |
+| TC-006 | Load data to Unified Data DB | All data loaded, row counts match | Row counts match | [OK] Pass | Our Team | 2024-01-23 | |
+| TC-007 | Generate aggregates | Aggregates created for all KPIs | All KPIs generated | [OK] Pass | Our Team | 2024-01-24 | |
+| TC-008 | Dashboard preview | All widgets render correctly | All widgets OK | [OK] Pass | Both | 2024-01-24 | |
+| TC-009 | LLM chatbot query | "Show Q4 revenue by region" returns correct data | Correct data returned | [OK] Pass | Both | 2024-01-25 | |
+| TC-010 | Export to CSV | CSV export completes, data accurate | Export successful | [OK] Pass | Jane Smith | 2024-01-25 | |
+| TC-011 | Scheduled refresh | Daily refresh runs at 02:00 UTC | Refresh completed | [OK] Pass | Our Team | 2024-01-26 | Monitored for 3 days |
+| TC-012 | User access control | Viewer role cannot export data | Export blocked | [OK] Pass | Alice Williams | 2024-01-26 | |
 
-**Test Status:** ✓ Pass | ⚠ Warning | ✗ Fail | ⏸ Blocked | ⏭ Skipped
+**Test Status:** [PASS] | [WARNING] | [FAIL] | [BLOCKED] | [SKIPPED]
 
 ---
 
-## 🚀 **PHASE 4: GO-LIVE & HANDOVER**
+## PHASE 4: GO-LIVE & HANDOVER
 
 ### **Template 15: Customer Handover Document**
 
@@ -725,9 +725,9 @@ Contact: support@platform.com | Slack: #customer-acme
 **Example Content:**
 
 ```text
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
                     CUSTOMER HANDOVER DOCUMENT
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
 
 Customer: Acme Corporation
 Project: AI Financial Insights Platform Onboarding
@@ -735,84 +735,84 @@ Go-Live Date: 2024-02-02
 Project Manager: John Smith (our team)
 Customer Lead: Jane Doe (Acme CFO)
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 SECTION 1: ONBOARDING SUMMARY
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 Start Date: 2024-01-05
 End Date: 2024-02-02
 Duration: 4 weeks
-Status: ✓ Completed Successfully
+Status: [OK] Completed Successfully
 
-Phase 1 (Discovery): ✓ Completed on 2024-01-12
-Phase 2 (Mapping): ✓ Completed on 2024-01-24
-Phase 3 (Configuration): ✓ Completed on 2024-01-30
-Phase 4 (Go-Live): ✓ Completed on 2024-02-02
+Phase 1 (Discovery): [OK] Completed on 2024-01-12
+Phase 2 (Mapping): [OK] Completed on 2024-01-24
+Phase 3 (Configuration): [OK] Completed on 2024-01-30
+Phase 4 (Go-Live): [OK] Completed on 2024-02-02
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 SECTION 2: CONNECTED SYSTEMS
-───────────────────────────────────────────────────────────────────────────────
-✓ SAP ERP (Production) - Database Direct Connection
+-------------------------------------------------------------------------------
+[OK] SAP ERP (Production) - Database Direct Connection
   - Refresh Schedule: Daily at 02:00 UTC
   - Data Types: GL, COA, P&L
   - Status: Active
 
-✓ NetSuite - REST API Connection
+[OK] NetSuite - REST API Connection
   - Refresh Schedule: Real-time
   - Data Types: AP, AR, Inventory
   - Status: Active
 
-✓ Excel Budgets - SFTP Upload
+[OK] Excel Budgets - SFTP Upload
   - Refresh Schedule: Monthly on 1st
   - Data Types: Budgets, Forecasts
   - Status: Active
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 SECTION 3: VALIDATED KPIs
-───────────────────────────────────────────────────────────────────────────────
-✓ Net Revenue
-✓ Gross Profit & Gross Margin %
-✓ Operating Expenses (OPEX)
-✓ Operating Income (EBIT) & Operating Margin %
-✓ Net Income & Net Margin %
-✓ Revenue by Region
-✓ Revenue by Product Line
-✓ Budget vs Actual Variance
-✓ Cash Flow
-✓ Inventory Turnover
+-------------------------------------------------------------------------------
+[OK] Net Revenue
+[OK] Gross Profit & Gross Margin %
+[OK] Operating Expenses (OPEX)
+[OK] Operating Income (EBIT) & Operating Margin %
+[OK] Net Income & Net Margin %
+[OK] Revenue by Region
+[OK] Revenue by Product Line
+[OK] Budget vs Actual Variance
+[OK] Cash Flow
+[OK] Inventory Turnover
 
 Total: 25 KPIs configured and validated
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 SECTION 4: DASHBOARDS DEPLOYED
-───────────────────────────────────────────────────────────────────────────────
-✓ Executive Summary Dashboard
-✓ P&L Analysis Dashboard
-✓ Sales Dashboard
-✓ Budget Dashboard
-✓ Treasury Dashboard
-✓ Operations Dashboard
+-------------------------------------------------------------------------------
+[OK] Executive Summary Dashboard
+[OK] P&L Analysis Dashboard
+[OK] Sales Dashboard
+[OK] Budget Dashboard
+[OK] Treasury Dashboard
+[OK] Operations Dashboard
 
 Total: 6 dashboards, 42 widgets
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 SECTION 5: USER ACCESS
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 Total Users: 25
   - Admins: 2
   - Analysts: 8
   - Viewers: 15
 
-SSO/SAML: ✓ Configured (Okta)
-MFA: ✓ Enabled for all users
+SSO/SAML: [OK] Configured (Okta)
+MFA: [OK] Enabled for all users
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 SECTION 6: REMAINING ISSUES & FOLLOW-UPS
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 None - All blockers resolved
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 SECTION 7: SUPPORT & ESCALATION
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 Support Email: support@platform.com
 Support Slack: #customer-acme
 Account Manager: Sarah Johnson (sarah.johnson@platform.com)
@@ -823,17 +823,17 @@ Escalation Path:
   Level 2: Engineering team (response: 4 hours)
   Level 3: VP Engineering (response: 8 hours)
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 SECTION 8: NEXT STEPS
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 1. Monitor daily refresh for first week
 2. Schedule 30-day check-in (2024-03-02)
 3. Quarterly business review (2024-05-02)
 4. Provide feedback via survey (link sent separately)
 
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 SIGN-OFF
-───────────────────────────────────────────────────────────────────────────────
+-------------------------------------------------------------------------------
 Customer Approval:
 
 Name: Jane Doe
@@ -848,63 +848,63 @@ Title: Project Manager
 Signature: ___________________________
 Date: 2024-02-02
 
-═══════════════════════════════════════════════════════════════════════════════
+===============================================================================
 ```
 
 ---
 
-## 📦 **DELIVERY STRATEGY**
+## DELIVERY STRATEGY
 
 ### **Folder Structure:**
 
 ```
 Customer_Onboarding_Kit/
-├── 1_PreOnboarding/
-│   ├── 01_Customer_Onboarding_Checklist.xlsx
-│   ├── 02_System_Discovery_Questionnaire.docx
-│   ├── 03_Data_Source_Inventory.xlsx
-│   └── 04_Security_Compliance_Acknowledgment.pdf
-├── 2_DataMapping/
-│   ├── 05_Chart_of_Accounts_Template.xlsx
-│   ├── 06_General_Ledger_Extract_Template.csv
-│   ├── 07_PL_Mapping_Template.xlsx
-│   ├── 08_Budget_Data_Template.xlsx
-│   ├── 09_Inventory_Data_Template.xlsx
-│   ├── 10_Data_Dictionary_Template.xlsx
-│   └── Examples/
-│       ├── COA_Example_SAP.xlsx
-│       ├── COA_Example_NetSuite.xlsx
-│       ├── GL_Example_SAP.csv
-│       └── GL_Example_NetSuite.csv
-├── 3_Validation/
-│   ├── 11_Schema_Compliance_Report_Sample.pdf
-│   ├── 12_Data_Quality_Report_Sample.xlsx
-│   └── 13_Data_Reconciliation_Sheet.xlsx
-├── 4_Configuration/
-│   ├── 14_Connection_Configuration_Sheet.xlsx
-│   ├── 15_Role_Access_Matrix.xlsx
-│   ├── 16_KPI_Visualization_Mapping.xlsx
-│   └── 17_Integration_Test_Plan.xlsx
-├── 5_Dashboards/
-│   ├── 18_Dashboard_Layout_Template.pptx
-│   └── 19_Insight_Narrative_Preference_Form.docx
-├── 6_Presentations/
-│   ├── 20_Presentation_Template_Branded.pptx
-│   └── 21_AI_Presentation_Instruction_Sheet.pdf
-├── 7_Compliance/
-│   ├── 22_Data_Processing_Agreement.pdf
-│   ├── 23_Audit_Log_Format_Spec.xlsx
-│   └── 24_Compliance_Evidence_Checklist.xlsx
-├── 8_Handover/
-│   ├── 25_Customer_Handover_Document.docx
-│   ├── 26_Training_User_Guide.pdf
-│   └── 27_Feedback_Improvement_Form.docx
-└── README.md (This document)
++-- 1_PreOnboarding/
+    +-- 01_Customer_Onboarding_Checklist.xlsx
+    +-- 02_System_Discovery_Questionnaire.docx
+    +-- 03_Data_Source_Inventory.xlsx
+    +-- 04_Security_Compliance_Acknowledgment.pdf
++-- 2_DataMapping/
+    +-- 05_Chart_of_Accounts_Template.xlsx
+    +-- 06_General_Ledger_Extract_Template.csv
+    +-- 07_PL_Mapping_Template.xlsx
+    +-- 08_Budget_Data_Template.xlsx
+    +-- 09_Inventory_Data_Template.xlsx
+    +-- 10_Data_Dictionary_Template.xlsx
+    +-- Examples/
+        +-- COA_Example_SAP.xlsx
+        +-- COA_Example_NetSuite.xlsx
+        +-- GL_Example_SAP.csv
+        +-- GL_Example_NetSuite.csv
++-- 3_Validation/
+    +-- 11_Schema_Compliance_Report_Sample.pdf
+    +-- 12_Data_Quality_Report_Sample.xlsx
+    +-- 13_Data_Reconciliation_Sheet.xlsx
++-- 4_Configuration/
+    +-- 14_Connection_Configuration_Sheet.xlsx
+    +-- 15_Role_Access_Matrix.xlsx
+    +-- 16_KPI_Visualization_Mapping.xlsx
+    +-- 17_Integration_Test_Plan.xlsx
++-- 5_Dashboards/
+    +-- 18_Dashboard_Layout_Template.pptx
+    +-- 19_Insight_Narrative_Preference_Form.docx
++-- 6_Presentations/
+    +-- 20_Presentation_Template_Branded.pptx
+    +-- 21_AI_Presentation_Instruction_Sheet.pdf
++-- 7_Compliance/
+    +-- 22_Data_Processing_Agreement.pdf
+    +-- 23_Audit_Log_Format_Spec.xlsx
+    +-- 24_Compliance_Evidence_Checklist.xlsx
++-- 8_Handover/
+    +-- 25_Customer_Handover_Document.docx
+    +-- 26_Training_User_Guide.pdf
+    +-- 27_Feedback_Improvement_Form.docx
++-- README.md (This document)
 ```
 
 ---
 
-## 🎯 **QUICK START GUIDE**
+## QUICK START GUIDE
 
 ### **For Customers:**
 
@@ -923,13 +923,214 @@ Customer_Onboarding_Kit/
 
 ---
 
-## 📞 **SUPPORT**
+## BEST PRACTICES & TIPS
 
-For questions or assistance with any template:
-- Email: onboarding@platform.com
-- Slack: #onboarding-support
-- Documentation: https://docs.platform.com/onboarding
+### **For Successful Onboarding:**
+
+1. **Start Early with Discovery**
+   - Complete all discovery templates before Week 1 ends
+   - Identify data quality issues early to avoid delays
+   - Engage IT/Security teams from day one
+
+2. **Data Quality is Critical**
+   - Provide complete Chart of Accounts with hierarchies
+   - Ensure GL extracts include all required fields
+   - Test with at least 3 months of historical data
+
+3. **Communication & Collaboration**
+   - Assign a single point of contact per phase
+   - Schedule recurring check-ins (weekly recommended)
+   - Use shared workspace for all templates (Google Drive, SharePoint)
+
+4. **Testing Before Go-Live**
+   - Run full integration tests with production-like data
+   - Validate all KPIs match existing reports
+   - Test user access controls thoroughly
+
+5. **Change Management**
+   - Train end-users before go-live
+   - Provide cheat sheets and quick reference guides
+   - Plan for parallel run period (1-2 weeks recommended)
+
+### **Common Pitfalls to Avoid:**
+
+- **Incomplete COA Mapping:** Missing account hierarchies cause aggregation errors
+- **Missing Exchange Rates:** Multi-currency transactions fail without proper rates
+- **Inadequate Access Controls:** Define roles before configuration phase
+- **Skipping Integration Tests:** Always test with real data before go-live
+- **No Validation Against Existing Reports:** Reconcile against current financial reports
+
+### **Accelerated Onboarding Options:**
+
+**Standard Onboarding (4-5 weeks):**
+- Full discovery and mapping process
+- Comprehensive testing and validation
+- Included in all pricing tiers
+
+**Accelerated Onboarding (2-3 weeks):**
+- Pre-configured templates for common ERP systems (SAP, Oracle, NetSuite)
+- Dedicated implementation engineer
+- Daily check-ins and expedited support
+- Available as add-on service
+
+**White Glove Onboarding (1-2 weeks):**
+- Full-service implementation by our team
+- We handle all data extraction and mapping
+- Custom integration development if needed
+- Available for Enterprise tier only
 
 ---
 
-*End of Customer Onboarding Template Package*
+## TROUBLESHOOTING & FAQ
+
+### **Common Issues:**
+
+**Q: My GL extract has more than 50 columns. Do I need all of them?**
+A: No. Only required fields are: Transaction Date, Journal ID, Account Code, Debit, Credit, Currency. All other fields are optional but recommended (Cost Center, Department, Project, etc.)
+
+**Q: Can I upload data incrementally?**
+A: Yes. Start with 1 month of data for initial mapping. Once validated, upload full historical dataset (recommended: 13 months minimum).
+
+**Q: What if my account codes don't match the Unified Financial Schema?**
+A: Our auto-mapping engine will suggest mappings with confidence scores. You'll review and approve all mappings during Phase 2.
+
+**Q: How do I handle multiple entities/subsidiaries?**
+A: Each entity can have its own COA mapping. We support multi-entity consolidation with intercompany eliminations.
+
+**Q: Can I customize KPIs beyond the standard set?**
+A: Yes. Custom KPIs can be defined during Phase 3 configuration. Our team will help build formulas and validate calculations.
+
+**Q: What happens if I need to change mappings after go-live?**
+A: Mappings can be updated anytime. Historical data will be reprocessed automatically within 24 hours.
+
+**Q: Is my data encrypted during transfer and storage?**
+A: Yes. All data is encrypted in transit (TLS 1.3) and at rest (AES-256). Raw transactional data is processed in-memory and never persisted.
+
+**Q: Can I host the semantic layer in my own environment?**
+A: Yes. Customer-hosted deployment options are available for Professional and Enterprise tiers (Metadata DB, Unified Data DB, and Aggregates DB can all be deployed in your VPC/VNet).
+
+---
+
+## DATA GOVERNANCE & COMPLIANCE
+
+### **Data Handling Policies:**
+
+1. **Data Minimization**
+   - Only required fields are processed
+   - PII is automatically masked unless explicitly needed
+   - Raw transactional data is not persisted (ephemeral processing)
+
+2. **Data Retention**
+   - **Metadata DB:** Retained for duration of subscription + 90 days
+   - **Unified Data DB:** Configurable retention (default: 13 months rolling)
+   - **Aggregates DB:** Configurable retention (default: 13 months rolling)
+   - **Audit Logs:** Retained for 7 years (compliance requirement)
+
+3. **Data Access Controls**
+   - Row-level security enforced in Unified Data DB
+   - All queries logged with user attribution
+   - Export controls with DLP scanning
+
+4. **Compliance Certifications**
+   - SOC 2 Type II (in progress)
+   - GDPR compliant (EU data residency available)
+   - CCPA compliant
+   - ISO 27001 (planned)
+
+### **Customer Responsibilities:**
+
+- Ensure legal authority to share financial data
+- Obtain necessary approvals from legal/compliance teams
+- Maintain secure credentials and access controls
+- Report security incidents within 24 hours
+- Conduct periodic access reviews (quarterly recommended)
+
+---
+
+## INTEGRATION PATTERNS
+
+### **Supported Integration Methods:**
+
+1. **Database Direct Connect (Recommended)**
+   - **Pros:** Real-time data, no file transfers, automated
+   - **Cons:** Requires database credentials, network access
+   - **Best For:** SAP, Oracle ERP, Microsoft Dynamics
+
+2. **REST API**
+   - **Pros:** Standard protocol, secure, real-time
+   - **Cons:** May have rate limits, requires API credentials
+   - **Best For:** NetSuite, Salesforce, modern cloud ERPs
+
+3. **SFTP/File Upload**
+   - **Pros:** Simple, no direct system access needed
+   - **Cons:** Manual, not real-time, file format dependencies
+   - **Best For:** Legacy systems, periodic batch loads
+
+4. **Event Streaming (Kafka)**
+   - **Pros:** Real-time, high throughput, event-driven
+   - **Cons:** Complex setup, requires streaming infrastructure
+   - **Best For:** High-volume transactional systems
+
+5. **GraphQL API**
+   - **Pros:** Flexible queries, efficient data transfer
+   - **Cons:** Less common, requires GraphQL support
+   - **Best For:** Modern microservices architectures
+
+### **Data Refresh Schedules:**
+
+- **Real-time:** Streaming/API (as events occur)
+- **Near Real-time:** Database direct (every 15 minutes)
+- **Daily:** Typical for GL, budget data (overnight batch)
+- **Weekly:** Typical for slow-moving data (forecasts, plans)
+- **Monthly:** Typical for closing cycles (actuals, adjustments)
+
+---
+
+## POST GO-LIVE SUPPORT
+
+### **Support Tiers:**
+
+**Starter:**
+- Email support (24-hour response SLA)
+- Self-service knowledge base
+- Community forum access
+
+**Professional:**
+- Email + chat support (8-hour response SLA)
+- Monthly check-ins
+- Quarterly business reviews
+
+**Enterprise:**
+- 24/7 phone + email + chat (2-hour response SLA for critical issues)
+- Dedicated customer success manager
+- Weekly check-ins during first 90 days
+- Quarterly business reviews with executive sponsor
+- Custom training sessions (up to 4 per year)
+
+### **Ongoing Optimization:**
+
+- **Month 1-3:** Stabilization period, daily monitoring
+- **Month 3-6:** Optimization of KPIs, dashboard refinements
+- **Month 6+:** Advanced features (predictive models, AI insights, custom presentations)
+
+### **Success Metrics:**
+
+We track the following metrics post go-live:
+- Time to first insight (target: < 1 minute)
+- Dashboard load time (target: < 3 seconds)
+- Data freshness (target: < 24 hours for daily refresh)
+- User adoption rate (target: 80% within 90 days)
+- Query accuracy (target: 99%+ vs existing reports)
+
+---
+
+## SUPPORT
+
+For questions or assistance with any template:
+- **Email:** 
+- **Slack:** 
+- **Documentation:** 
+- **Emergency Support:**  (Enterprise tier only)
+- **Office Hours:** 
+
+---
